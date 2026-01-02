@@ -1,0 +1,20 @@
+[package]
+name = "ejemplo-sqlcipher"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.37", features = ["macros", "rt-multi-thread"] }
+
+sqlx = { version = "0.7", features = ["sqlite", "runtime-tokio-native-tls"] }
+
+libsqlite3-sys = { version = "0.27", features = ["bundled-sqlcipher"] }
+
+argon2 = "0.5"
+rand = "0.8"
+hex = "0.4"
+
+# Recomendadas para seguridad
+secrecy = "0.8"
+zeroize = "1.7"
+dotenvy = "0.15.7"
